@@ -1,0 +1,72 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Imam"
+    }
+  ],
+  "products": [],
+  "todos": [
+    {
+      "id": "1",
+      "task": "Belajar react"
+    },
+    {
+      "task": "aaa",
+      "id": "SAf_h44_UcU"
+    },
+    {
+      "task": "aaa",
+      "id": "GM9A5PXIV8M"
+    },
+    {
+      "task": "asd",
+      "id": "5lDqJPjFDdk"
+    },
+    {
+      "task": "",
+      "id": "pMWz11eJXOE"
+    },
+    {
+      "task": "qwertyui",
+      "id": "sWuVcDk6eDs"
+    },
+    {
+      "task": "qwer",
+      "id": "ffzcBClfNOE"
+    },
+    {
+      "task": "mnb",
+      "id": "uJ7rLMuqADQ"
+    },
+    {
+      "task": "www",
+      "id": "EpkaQlJj16g"
+    },
+    {
+      "task": "wwww",
+      "id": "NtgtF7xpRR8"
+    },
+    {
+      "task": "cxbcb",
+      "id": "YoDu6kxHen8"
+    },
+    {
+      "task": "zxvzxv",
+      "id": "GkkvFMXPVNs"
+    },
+    {
+      "task": "zxvxvzv",
+      "id": "GR6Kobdf7pc"
+    },
+    {
+      "task": "",
+      "id": "lPNdoHulXt0"
+    },
+    {
+      "task": "aku dapat savage 5 kali dalam 1 game",
+      "id": "o6K-hN6cEcw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
