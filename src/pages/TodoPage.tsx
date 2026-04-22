@@ -4,19 +4,23 @@
 import { useState } from "react";
 import { useFetchTodos } from "../api/useFetchTodos";
 import { useCreateTodo } from "../api/useCreateTodos";
+import { useDeleteTodo } from "../api/useDeleteTodo";
 
 const TodoPage = () => {
   const [textInput, setTextInput] = useState("");
   const { fetchTodos, todos, todosIsLoading, todosError } = useFetchTodos();
   const { createTodo, createTodoIsLoading, createTodoError } = useCreateTodo();
+  const { deleteTodo, deleteTodoIsLoading, deleteTodoError } = useDeleteTodo();
 
   const handleCreateTodo = async () => {
-    // e.preventDefault();
-    // if (!textInput) return;
-
     await createTodo(textInput);
     await fetchTodos();
     setTextInput("");
+  };
+
+  const handleDeleteTodo = async (todoId: string) => {
+    await deleteTodo(todoId);
+    await fetchTodos();
   };
 
   // const {
@@ -42,6 +46,7 @@ const TodoPage = () => {
           placeholder="New Task"
           className="task"
           value={textInput}
+          required
         />
         {/* {errors.task && <span>{errors.task.message}</span>} */}
 
@@ -68,14 +73,25 @@ const TodoPage = () => {
 
       {todos.map((todo) => {
         return (
-          <div key={todo.id}>
+          <div
+            key={todo.id}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexDirection: "row",
+            }}
+          >
             <p>{todo.task}</p>
+            <button onClick={() => handleDeleteTodo(todo.id)}>Delete</button>
           </div>
         );
       })}
 
       {todosIsLoading && <p>Loading...</p>}
       {todosError && <p style={{ color: "red" }}>{todosError}</p>}
+      {deleteTodoError && <p>{deleteTodoError}</p>}
+      {deleteTodoIsLoading && <p>Loading...</p>}
     </div>
   );
 };
