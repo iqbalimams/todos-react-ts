@@ -8,11 +8,20 @@ import { useDeleteTodo } from "../api/useDeleteTodo";
 
 const TodoPage = () => {
   const [textInput, setTextInput] = useState("");
+  const [error, setError] = useState("");
+
   const { fetchTodos, todos, todosIsLoading, todosError } = useFetchTodos();
   const { createTodo, createTodoIsLoading, createTodoError } = useCreateTodo();
   const { deleteTodo, deleteTodoIsLoading, deleteTodoError } = useDeleteTodo();
 
-  const handleCreateTodo = async () => {
+  const handleCreateTodo = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (textInput.trim() === "") {
+      setError("Task tidak boleh kosong!");
+      return;
+    }
+
+    setError("");
     await createTodo(textInput);
     await fetchTodos();
     setTextInput("");
@@ -38,7 +47,7 @@ const TodoPage = () => {
   return (
     <div>
       <h1>Write your Todo List!</h1>
-      <form>
+      <form onSubmit={handleCreateTodo}>
         <input
           // {...register("task")}
           onChange={(e) => setTextInput(e.target.value)}
@@ -46,13 +55,13 @@ const TodoPage = () => {
           placeholder="New Task"
           className="task"
           value={textInput}
-          required
         />
         {/* {errors.task && <span>{errors.task.message}</span>} */}
 
         <button
-          onClick={handleCreateTodo}
-          disabled={createTodoIsLoading}
+          // onClick={handleCreateTodo}
+          type="submit"
+          disabled={createTodoIsLoading || textInput.trim() === ""}
           className="counter"
         >
           Add Todo
@@ -92,6 +101,7 @@ const TodoPage = () => {
       {todosError && <p style={{ color: "red" }}>{todosError}</p>}
       {deleteTodoError && <p>{deleteTodoError}</p>}
       {deleteTodoIsLoading && <p>Loading...</p>}
+      {error && <span style={{ color: "red" }}>{error}</span>}
     </div>
   );
 };
