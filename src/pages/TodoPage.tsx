@@ -1,6 +1,3 @@
-// import { useForm } from "react-hook-form";
-// import { todoSchema, type TodoInput } from "../schemas/todoSchema";
-// import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useFetchTodos } from "../api/useFetchTodos";
 import { useCreateTodo } from "../api/useCreateTodos";
@@ -9,13 +6,15 @@ import { useDeleteTodo } from "../api/useDeleteTodo";
 const TodoPage = () => {
   const [textInput, setTextInput] = useState("");
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const { fetchTodos, todos, todosIsLoading, todosError } = useFetchTodos();
   const { createTodo, createTodoIsLoading, createTodoError } = useCreateTodo();
   const { deleteTodo, deleteTodoIsLoading, deleteTodoError } = useDeleteTodo();
 
-  const handleCreateTodo = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleCreateTodo = async (e: React.SyntheticEvent) => {
     e.preventDefault();
+
     if (textInput.trim() === "") {
       setError("Task tidak boleh kosong!");
       return;
@@ -28,80 +27,63 @@ const TodoPage = () => {
   };
 
   const handleDeleteTodo = async (todoId: string) => {
+    setDeletingId(todoId);
     await deleteTodo(todoId);
     await fetchTodos();
+    setDeletingId(null);
   };
 
-  // const {
-  //   register,
-  //   handleSubmit,
-  //   formState: { errors },
-  // } = useForm<TodoInput>({
-  //   resolver: zodResolver(todoSchema),
-  // });
-
-  // const onSubmit = (data: TodoInput) => {
-  //   console.log("Data valid: ", data);
-  // };
-
   return (
-    <div>
+    <div className="todo-container">
       <h1>Write your Todo List!</h1>
-      <form onSubmit={handleCreateTodo}>
+
+      <form onSubmit={handleCreateTodo} className="todo-form">
         <input
-          // {...register("task")}
           onChange={(e) => setTextInput(e.target.value)}
           type="text"
-          placeholder="New Task"
-          className="task"
+          placeholder="Tambah task baru..."
+          className="todo-input"
           value={textInput}
         />
-        {/* {errors.task && <span>{errors.task.message}</span>} */}
 
         <button
-          // onClick={handleCreateTodo}
           type="submit"
           disabled={createTodoIsLoading || textInput.trim() === ""}
-          className="counter"
+          className="btn-primary"
         >
-          Add Todo
+          {createTodoIsLoading ? "Menambahkan..." : "Tambah"}
         </button>
-
-        {createTodoError && (
-          <span style={{ color: "red" }}>{createTodoError}</span>
-        )}
       </form>
+
+      {error && <p className="error-text">{error}</p>}
+      {createTodoError && <p className="error-text">{createTodoError}</p>}
 
       <button
         disabled={todosIsLoading}
         onClick={fetchTodos}
-        className="counter"
+        className="btn-secondary"
       >
-        Check All Todo
+        {todosIsLoading ? "Memuat..." : "Tampilkan Semua Todo"}
       </button>
 
-      {todos.map((todo) => {
-        return (
-          <div
-            key={todo.id}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexDirection: "row",
-            }}
-          >
-            <p>{todo.task}</p>
-            <button onClick={() => handleDeleteTodo(todo.id)}>Delete</button>
-          </div>
-        );
-      })}
+      {todosError && <p className="error-text">{todosError}</p>}
 
-      {todosIsLoading && <p>Loading...</p>}
-      {todosError && <p style={{ color: "red" }}>{todosError}</p>}
-      {deleteTodoError && <p>{deleteTodoError}</p>}
-      {deleteTodoIsLoading && <p>Loading...</p>}
-      {error && <span style={{ color: "red" }}>{error}</span>}
+      <ul className="todo-list">
+        {todos.map((todo) => (
+          <li key={todo.id} className="todo-item">
+            <span className="todo-task">{todo.task}</span>
+            <button
+              onClick={() => handleDeleteTodo(todo.id)}
+              disabled={deleteTodoIsLoading || deletingId === todo.id}
+              className="btn-delete"
+            >
+              {deletingId === todo.id ? "Menghapus Jejakmu..." : "Hapus"}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {deleteTodoError && <p className="error-text">{deleteTodoError}</p>}
     </div>
   );
 };
