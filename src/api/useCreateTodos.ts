@@ -10,6 +10,7 @@ export const useCreateTodo = () => {
       setCreateTodoIsLoading(true);
       await axiosInstance.post("/todos", {
         task: payload,
+        isCompleted: false,
       });
     } catch (error) {
       setCreateTodoError((error as TypeError).message);

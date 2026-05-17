@@ -4,6 +4,7 @@ import { axiosInstance } from "../lib/axios";
 type TodoResponse = {
   id: string;
   task: string;
+  isCompleted: boolean;
 };
 
 export const useFetchTodos = () => {

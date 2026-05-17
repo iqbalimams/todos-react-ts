@@ -9,11 +9,13 @@
   "todos": [
     {
       "id": "1",
-      "task": "Belajar react"
+      "task": "Belajar react",
+      "isCompleted": false
     },
     {
-      "task": "ascascas",
-      "id": "sKETxgZGT9c"
+      "task": "sudah benar",
+      "isCompleted": true,
+      "id": "xb-PxUkKkI4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
