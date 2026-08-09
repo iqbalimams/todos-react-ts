@@ -11,6 +11,7 @@ type TodoPreview = {
   id: string;
   task: string;
   listId: string;
+  isCompleted: boolean;
 };
 
 const ListPage = () => {
@@ -165,7 +166,14 @@ const ListPage = () => {
                   {todosInList.length === 0 ? (
                     <p>Belum ada task</p>
                   ) : (
-                    todosInList.map((todo) => <p key={todo.id}>{todo.task}</p>)
+                    todosInList.map((todo) => (
+                      <p
+                        key={todo.id}
+                        className={todo.isCompleted ? "completed" : ""}
+                      >
+                        {todo.task}
+                      </p>
+                    ))
                   )}
                 </div>
                 <div className="list-card-fade" />

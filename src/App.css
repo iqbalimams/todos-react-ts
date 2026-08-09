@@ -185,6 +185,11 @@
   text-overflow: ellipsis;
 }
 
+.list-card-preview p.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
 .list-card-fade {
   position: absolute;
   bottom: 0;
