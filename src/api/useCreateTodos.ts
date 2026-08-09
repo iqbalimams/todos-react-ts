@@ -5,12 +5,13 @@ export const useCreateTodo = () => {
   const [createTodoIsLoading, setCreateTodoIsLoading] = useState(false);
   const [createTodoError, setCreateTodoError] = useState("");
 
-  const createTodo = async (payload: string) => {
+  const createTodo = async (payload: string, listId: string) => {
     try {
       setCreateTodoIsLoading(true);
       await axiosInstance.post("/todos", {
         task: payload,
         isCompleted: false,
+        listId,
       });
     } catch (error) {
       setCreateTodoError((error as TypeError).message);

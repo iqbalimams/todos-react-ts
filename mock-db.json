@@ -1,21 +1,38 @@
 {
-  "employees": [
+  "lists": [
     {
-      "id": "1",
-      "name": "Imam"
-    }
-  ],
-  "products": [],
-  "todos": [
-    {
-      "id": "1",
-      "task": "Belajar react",
-      "isCompleted": false
+      "title": "Belajar DevOps",
+      "id": "E_SzH7wHCog"
     },
     {
-      "task": "sudah benar",
+      "title": "apapapdsvsdv",
+      "id": "aKNZqEBYdt4"
+    }
+  ],
+  "todos": [
+    {
+      "task": "assasf",
       "isCompleted": true,
-      "id": "xb-PxUkKkI4"
+      "listId": "E_SzH7wHCog",
+      "id": "QfuQDfgGF2g"
+    },
+    {
+      "task": "sfaasd",
+      "isCompleted": false,
+      "listId": "E_SzH7wHCog",
+      "id": "066ISwgLNAU"
+    },
+    {
+      "task": "alskncdka",
+      "isCompleted": false,
+      "listId": "aKNZqEBYdt4",
+      "id": "N-5juULJJyY"
+    },
+    {
+      "task": "kanskna",
+      "isCompleted": false,
+      "listId": "aKNZqEBYdt4",
+      "id": "c09gI9C8jQQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

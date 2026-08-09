@@ -1,11 +1,16 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router";
 import { useFetchTodos } from "../api/useFetchTodos";
 import { useCreateTodo } from "../api/useCreateTodos";
 import { useDeleteTodo } from "../api/useDeleteTodo";
 import { useEditTodo } from "../api/useEditTodo";
 import { useToggleComplete } from "../api/useToggleComplete";
+import { useFetchListDetail } from "../api/useFetchListDetail";
 
 const TodoPage = () => {
+  const { listId } = useParams<{ listId: string }>();
+  const { list, fetchListDetail } = useFetchListDetail();
+
   const [textInput, setTextInput] = useState("");
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -19,30 +24,40 @@ const TodoPage = () => {
 
   const inputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (!listId) return;
+
+    const loadData = async () => {
+      await Promise.all([fetchTodos(listId), fetchListDetail(listId)]);
+    };
+
+    loadData();
+  }, [listId, fetchTodos, fetchListDetail]);
+
   const handleCreateTodo = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-
-    if (textInput.trim() === "") {
+    if (textInput.trim() === "" || !listId) {
       setError("Task tidak boleh kosong!");
       return;
     }
-
     setError("");
-    await createTodo(textInput);
-    await fetchTodos();
+    await createTodo(textInput, listId);
+    await fetchTodos(listId);
     setTextInput("");
   };
 
   const handleDeleteTodo = async (todoId: string) => {
+    if (!listId) return;
     setDeletingId(todoId);
     await deleteTodo(todoId);
-    await fetchTodos();
+    await fetchTodos(listId);
     setDeletingId(null);
   };
 
   const handleCheck = async (todoId: string, isCompleted: boolean) => {
+    if (!listId) return;
     await toggleComplete(todoId, !isCompleted);
-    await fetchTodos();
+    await fetchTodos(listId);
   };
 
   const handleEditClick = (todoId: string, todoTask: string) => {
@@ -57,24 +72,33 @@ const TodoPage = () => {
 
   const handleEditTodo = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-
     if (textInput.trim() === "") {
       setError("Task tidak boleh kosong!");
       return;
     }
-
-    if (!selectedTodoId) return;
+    if (!selectedTodoId || !listId) return;
 
     setError("");
     await editTodo(selectedTodoId, textInput);
-    await fetchTodos();
+    await fetchTodos(listId);
     setTextInput("");
     setSelectedTodoId(null);
   };
 
   return (
     <div className="todo-container">
-      <h1>Write your Todo List!</h1>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <h1>{list ? list.title : "Loading..."}</h1>
+        <Link to="/lists" className="btn-secondary">
+          ← Semua List
+        </Link>
+      </div>
 
       <form
         onSubmit={selectedTodoId ? handleEditTodo : handleCreateTodo}
@@ -108,16 +132,9 @@ const TodoPage = () => {
       {createTodoError && <p className="error-text">{createTodoError}</p>}
       {editTodoError && <p className="error-text">{editTodoError}</p>}
       {toggleError && <p className="error-text">{toggleError}</p>}
-
-      <button
-        disabled={todosIsLoading}
-        onClick={fetchTodos}
-        className="btn-secondary"
-      >
-        {todosIsLoading ? "Memuat..." : "Tampilkan Semua Todo"}
-      </button>
-
       {todosError && <p className="error-text">{todosError}</p>}
+
+      {todosIsLoading && <p>Memuat...</p>}
 
       <ul className="todo-list">
         {todos.map((todo) => (
