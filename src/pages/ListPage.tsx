@@ -24,6 +24,7 @@ const ListPage = () => {
 
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const { lists, listsIsLoading, listsError, fetchLists } = useFetchLists();
   const { createList, createListIsLoading, createListError } = useCreateList();
@@ -106,6 +107,12 @@ const ListPage = () => {
     setSelectedListId(listId);
     setTitleInput(currentTitle);
     setOpenMenuId(null);
+
+    setTimeout(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+      inputRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 0);
   };
 
   const handleToggleMenu = (e: React.MouseEvent, listId: string) => {
@@ -119,6 +126,7 @@ const ListPage = () => {
 
       <form onSubmit={handleCreateList} className="todo-form">
         <input
+          ref={inputRef}
           onChange={(e) => setTitleInput(e.target.value)}
           type="text"
           placeholder={
