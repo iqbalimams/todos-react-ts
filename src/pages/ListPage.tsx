@@ -6,6 +6,7 @@ import { axiosInstance } from "../lib/axios";
 import { useDeleteList } from "../api/useDeleteList";
 import { useEditList } from "../api/useEditList";
 import { MoreVertical } from "lucide-react";
+import { useToast } from "../context/useToast";
 
 type TodoPreview = {
   id: string;
@@ -30,6 +31,7 @@ const ListPage = () => {
   const { createList, createListIsLoading, createListError } = useCreateList();
   const { editList, editListIsLoading, editListError } = useEditList();
   const { deleteList, deleteListIsLoading, deleteListError } = useDeleteList();
+  const { showToast } = useToast();
 
   const fetchAllTodosForPreview = async () => {
     const response = await axiosInstance.get<TodoPreview[]>("/todos");
@@ -74,10 +76,12 @@ const ListPage = () => {
       await fetchLists();
       setTitleInput("");
       setSelectedListId(null);
+      showToast("Judul list berhasil diubah!");
     } else {
       const newList = await createList(titleInput);
       setTitleInput("");
       if (newList) {
+        showToast("List berhasil dibuat!");
         navigate(`/todos/${newList.id}`);
       }
     }
@@ -96,6 +100,7 @@ const ListPage = () => {
     await deleteList(listId);
     await Promise.all([fetchLists(), fetchAllTodosForPreview()]);
     setDeletingListId(null);
+    showToast("List berhasil dihapus!");
   };
 
   const handleEditListClick = (

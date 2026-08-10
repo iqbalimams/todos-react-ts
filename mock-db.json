@@ -7,6 +7,10 @@
     {
       "title": "Apaya?",
       "id": "aKNZqEBYdt4"
+    },
+    {
+      "title": "Coba Toast",
+      "id": "Ulr8faClaTs"
     }
   ],
   "todos": [
@@ -17,7 +21,7 @@
       "id": "QfuQDfgGF2g"
     },
     {
-      "task": "sfaasd",
+      "task": "ascasca",
       "isCompleted": false,
       "listId": "E_SzH7wHCog",
       "id": "066ISwgLNAU"
@@ -33,6 +37,24 @@
       "isCompleted": false,
       "listId": "aKNZqEBYdt4",
       "id": "c09gI9C8jQQ"
+    },
+    {
+      "task": "davav",
+      "isCompleted": false,
+      "listId": "Ulr8faClaTs",
+      "id": "giezgrZaXwg"
+    },
+    {
+      "task": "avaadva",
+      "isCompleted": false,
+      "listId": "Ulr8faClaTs",
+      "id": "Z2xjoUq8MqQ"
+    },
+    {
+      "task": "advavav",
+      "isCompleted": false,
+      "listId": "Ulr8faClaTs",
+      "id": "aIdSa-3C2kk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

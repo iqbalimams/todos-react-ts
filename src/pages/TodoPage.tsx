@@ -6,10 +6,12 @@ import { useDeleteTodo } from "../api/useDeleteTodo";
 import { useEditTodo } from "../api/useEditTodo";
 import { useToggleComplete } from "../api/useToggleComplete";
 import { useFetchListDetail } from "../api/useFetchListDetail";
+import { useToast } from "../context/useToast";
 
 const TodoPage = () => {
   const { listId } = useParams<{ listId: string }>();
   const { list, fetchListDetail } = useFetchListDetail();
+  const { showToast } = useToast();
 
   const [textInput, setTextInput] = useState("");
   const [error, setError] = useState("");
@@ -44,6 +46,7 @@ const TodoPage = () => {
     await createTodo(textInput, listId);
     await fetchTodos(listId);
     setTextInput("");
+    showToast("Task berhasil ditambahkan!");
   };
 
   const handleDeleteTodo = async (todoId: string) => {
@@ -52,6 +55,7 @@ const TodoPage = () => {
     await deleteTodo(todoId);
     await fetchTodos(listId);
     setDeletingId(null);
+    showToast("Task berhasil dihapus!");
   };
 
   const handleCheck = async (todoId: string, isCompleted: boolean) => {
@@ -83,6 +87,7 @@ const TodoPage = () => {
     await fetchTodos(listId);
     setTextInput("");
     setSelectedTodoId(null);
+    showToast("Task berhasil diubah!");
   };
 
   return (
