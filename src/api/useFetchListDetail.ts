@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { axiosInstance } from "../lib/axios";
 
 type ListResponse = {
-  id: string;
+  id: number;
   title: string;
 };
 
@@ -14,10 +14,17 @@ export const useFetchListDetail = () => {
   const fetchListDetail = useCallback(async (listId: string) => {
     try {
       setListDetailIsLoading(true);
-      const response = await axiosInstance.get<ListResponse>(
-        `/lists/${listId}`,
+      const response = await axiosInstance.get<ListResponse[]>("/lists");
+
+      const foundList = response.data.find(
+        (item) => String(item.id) === String(listId),
       );
-      setList(response.data);
+
+      if (foundList) {
+        setList(foundList);
+      } else {
+        setListDetailError("List tidak ditemukan");
+      }
     } catch (error) {
       setListDetailError((error as TypeError).message);
     } finally {

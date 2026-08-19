@@ -7,6 +7,7 @@ import { useEditTodo } from "../api/useEditTodo";
 import { useToggleComplete } from "../api/useToggleComplete";
 import { useFetchListDetail } from "../api/useFetchListDetail";
 import { useToast } from "../context/useToast";
+import type { AxiosError } from "axios";
 
 const TodoPage = () => {
   const { listId } = useParams<{ listId: string }>();
@@ -42,11 +43,18 @@ const TodoPage = () => {
       setError("Task tidak boleh kosong!");
       return;
     }
-    setError("");
-    await createTodo(textInput, listId);
-    await fetchTodos(listId);
-    setTextInput("");
-    showToast("Task berhasil ditambahkan!");
+    try {
+      setError("");
+      await createTodo(textInput, listId);
+      await fetchTodos(listId);
+      setTextInput("");
+      showToast("Task berhasil ditambahkan!");
+    } catch (err) {
+      const axiosErr = err as AxiosError<{ error: string }>;
+      const errorMessage =
+        axiosErr.response?.data?.error || "Gagal menambahkan task!";
+      showToast(errorMessage);
+    }
   };
 
   const handleDeleteTodo = async (todoId: string) => {
@@ -99,7 +107,7 @@ const TodoPage = () => {
           justifyContent: "space-between",
         }}
       >
-        <h1>{list ? list.title : "Loading..."}</h1>
+        <h1>{list?.title || "Loading..."}</h1>
         <Link to="/lists" className="btn-secondary">
           ← Semua List
         </Link>

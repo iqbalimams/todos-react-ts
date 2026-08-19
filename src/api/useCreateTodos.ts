@@ -11,7 +11,7 @@ export const useCreateTodo = () => {
       await axiosInstance.post("/todos", {
         task: payload,
         isCompleted: false,
-        listId,
+        listId: Number(listId),
       });
     } catch (error) {
       setCreateTodoError((error as TypeError).message);
